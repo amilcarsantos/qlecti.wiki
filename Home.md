@@ -11,6 +11,7 @@ Special methods:
  .ret() // for return value methods
 ```
 
+Example:
 ```qml
 import "Qlecti.js" as Qlecti
  ...
