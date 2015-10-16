@@ -1,11 +1,15 @@
 Welcome to the qlecti wiki!
 
 Entry point:
+```qml
  Qlecti.on()
+```
 
-special methods:
- .op() - for modify operations
- .ret() - for return value methods
+Special methods:
+```qml
+ .op()  // for modify operations
+ .ret() // for return value methods
+```
 
 ```qml
 import "Qlecti.js" as Qlecti
