@@ -18,14 +18,15 @@ import "Qlecti.js" as Qlecti
   Button {
     text: "Click me"
     onClicked: {
+      var firstName, lastName;
       message.text =''
       Qlecti.on(nameField.text.split(' '))
         .op().compact()  // remove extra spaces
         .first(function(k,v){
-          print('first: ' + v);
+          firstName = v;
         })
         .last(function(k,v){
-          print('last: ' + v);
+          lastName = v;
         })
         .one(function(k,v){
           message.text = "I need another name"
@@ -33,6 +34,9 @@ import "Qlecti.js" as Qlecti
         .empty(function(){
           message.text = "It's empty!!"
         });
+      if (firstName && lastName) {
+         print(firstName, lastName);
+      }
     }
   }
 ```
