@@ -2,7 +2,7 @@ Welcome to the qlecti wiki!
 
 Entry point:
 ```qml
- Qlecti.on()
+ Qlecti.on(<Array|ListModel|Object>)
 ```
 
 Special methods:
