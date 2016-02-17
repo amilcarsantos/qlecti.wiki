@@ -1,7 +1,8 @@
 **Qlecti.js** is a JavaScript utility library for QML and to delivere consistency, modularity and functionality. **Qlecti** helps you take your code from repetitive loops and conditions/checks to a functional and modular programming.
 
 ## Resources
-TODO
+* [Introduction](/amilcarsantos/qlecti/wiki/Introduction)
+* [API Reference](/amilcarsantos/qlecti/wiki/API-Reference)
 
 ## Platform Support
 Platforms that support Qt QML 5.
@@ -13,42 +14,13 @@ TODO
 Copy the file(s) into your project. Add the `import` clause in the .qml or .js files.
 
 ### Entry point
+Over an existing collection:
 ```qml
- Qlecti.on(<Array|ListModel|Object>)
+ Qlecti.on(<Array|ListModel|Object>).<action>(...)
+```
+Generate and process a sequence:
+```qml
+ Qlecti.ng().<action>(...)
 ```
 
-### Special methods
-```qml
- .op()  // for modify operations
- .ret() // for return value methods
-```
 
-### Example
-```qml
-import "Qlecti.js" as Qlecti
- ...
-  Button {
-    text: "Click me"
-    onClicked: {
-      var firstName, lastName;
-      message.text =''
-      Qlecti.on(nameField.text.split(' '))
-        .op().compact()  // remove extra spaces
-        .first(function(v){
-          firstName = v;
-        })
-        .last(function(v){
-          lastName = v;
-        })
-        .one(function(v){
-          message.text = "I need another name"
-        })
-        .empty(function(){
-          message.text = "It's empty!!"
-        });
-      if (firstName && lastName) {
-         print(firstName, lastName);
-      }
-    }
-  }
-```
