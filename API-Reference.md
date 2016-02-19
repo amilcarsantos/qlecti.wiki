@@ -13,6 +13,7 @@ See one of:
 #### Qlecti.on
 <a name="qlecti_on" href="#qlecti_on">#</a> Qlecti.<b>on</b>(<i>Array|ListModel|Object</i>) - _TODO_
 * at() - invokes the <i>callback</i> at valid index
+* each() - invokes the <i>callback</i> for all elements
 * empty()
 * first()
 * last()
@@ -39,5 +40,68 @@ _TODO_
 ```qml
   Ql.on(listModel).at(currentIndex, function(element) {
     print(element);
+  })
+```
+
+<a name="qlecti_on_each" href="#qlecti_on_each">#</a> Qlecti.on.<b>each</b>(<i>callback</i>)
+
+_TODO_
+```qml
+  Ql.on(listModel).each(function(element, key) {
+    print(key, element);
+  })
+```
+
+<a name="qlecti_on_empty" href="#qlecti_on_empty">#</a> Qlecti.on.<b>empty</b>(<i>callback</i>)
+
+_TODO_
+```qml
+  Ql.on(listModel).empty(function() {
+    print('no elements!');
+  })
+```
+
+<a name="qlecti_on_first" href="#qlecti_on_first">#</a> Qlecti.on.<b>first</b>(<i>callback</i>)
+
+_TODO_
+```qml
+  Ql.on(listModel).first(function(element) {
+    print(element);
+  })
+```
+
+<a name="qlecti_on_last" href="#qlecti_on_last">#</a> Qlecti.on.<b>last</b>(<i>callback</i>)
+
+_TODO_
+```qml
+  Ql.on(listModel).last(function(element, index) {
+    print(index, element);
+  })
+```
+
+<a name="qlecti_on_one" href="#qlecti_on_one">#</a> Qlecti.on.<b>one</b>(<i>callback</i>)
+
+_TODO_
+```qml
+  Ql.on(listModel).one(function(element) {
+    print(element);
+  })
+```
+
+<a name="qlecti_on_op_compact" href="#qlecti_op_compact">#</a> Qlecti.on.op.<b>compact</b>(<i>[key]</i>)
+
+_TODO_
+```qml
+  var text = "The quick brown fox jumps over the lazy dog";
+  Ql.on(text.split(' ')).op().compact()
+    .each(function(word) {
+      print(word);
+  })
+```
+
+```qml
+  Ql.on(listModel).op().compact('enabled')
+    .each(function(element) {
+      print(element.name, 'is enabled');
   })
 ```
