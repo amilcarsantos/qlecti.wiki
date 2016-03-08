@@ -14,10 +14,10 @@ See one of:
 <a name="qlecti_on" href="#qlecti_on">#</a> Qlecti.<b>on</b>(<i>Array|ListModel|Object</i>) - _TODO_
 * at() - invokes the <i>callback</i> at valid index
 * each() - invokes the <i>callback</i> for all elements
-* empty()
-* first()
-* last()
-* one()
+* empty() - invokes the <i>callback</i> if has no elements
+* first() - invokes the <i>callback</i> with first element
+* last() - invokes the <i>callback</i> with last element but only if exists two or more elements
+* one() - invokes the <i>callback</i> with element but if exists only one element
 
 #### Qlecti.on.op
 <a name="qlecti_on_op" href="#qlecti_on_op">#</a> Qlecti.<b>on</b>(<i>Array|ListModel|Object</i>).<b>op</b>() - _TODO_
@@ -45,7 +45,7 @@ _TODO_
 
 <a name="qlecti_on_each" href="#qlecti_on_each">#</a> Qlecti.on.<b>each</b>(<i>callback</i>)
 
-_TODO_
+Invokes the <i>callback</i> function for each element. Returning `false` will break the loop.
 ```qml
   Ql.on(listModel).each(function(element, key) {
     print(key, element);
@@ -54,7 +54,7 @@ _TODO_
 
 <a name="qlecti_on_empty" href="#qlecti_on_empty">#</a> Qlecti.on.<b>empty</b>(<i>callback</i>)
 
-_TODO_
+Invokes the <i>callback</i> function only if no element was found.
 ```qml
   Ql.on(listModel).empty(function() {
     print('no elements!');
@@ -63,7 +63,7 @@ _TODO_
 
 <a name="qlecti_on_first" href="#qlecti_on_first">#</a> Qlecti.on.<b>first</b>(<i>callback</i>)
 
-_TODO_
+Invokes the <i>callback</i> function with the first element. But there must exist at least one element.
 ```qml
   Ql.on(listModel).first(function(element) {
     print(element);
@@ -72,7 +72,7 @@ _TODO_
 
 <a name="qlecti_on_last" href="#qlecti_on_last">#</a> Qlecti.on.<b>last</b>(<i>callback</i>)
 
-_TODO_
+Invokes the <i>callback</i> function with the last element. But there must exist two or more elements.
 ```qml
   Ql.on(listModel).last(function(element, index) {
     print(index, element);
@@ -81,7 +81,7 @@ _TODO_
 
 <a name="qlecti_on_one" href="#qlecti_on_one">#</a> Qlecti.on.<b>one</b>(<i>callback</i>)
 
-_TODO_
+Invokes the <i>callback</i> function with the element. But there can only exist one element.
 ```qml
   Ql.on(listModel).one(function(element) {
     print(element);
